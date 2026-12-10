@@ -3,7 +3,7 @@
 ## Prerequisites
 
 - Python 3.11+
-- [Poetry](https://python-poetry.org/) for dependency management
+- [uv](https://docs.astral.sh/uv/) for dependency management
 - Working microphone and speakers
 - API keys for:
   - OpenAI (for LLM and TTS)
@@ -20,7 +20,7 @@ cd constellation
 
 2. Install dependencies:
 ```bash
-poetry install
+uv sync
 ```
 
 3. Create a `.env` file with your API keys:
@@ -35,13 +35,13 @@ DEEPGRAM_API_KEY=...
 Run the demo agent:
 
 ```bash
-poetry run constellation run agents/demo_agent.yaml
+uv run constellation run agents/demo_agent.yaml
 ```
 
 With verbose logging:
 
 ```bash
-poetry run constellation run agents/demo_agent.yaml -v
+uv run constellation run agents/demo_agent.yaml -v
 ```
 
 The agent will:

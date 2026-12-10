@@ -3,7 +3,7 @@ SHELL := /bin/zsh
 .PHONY: install lint check typecheck test fmt hooks dev
 
 install:
-	poetry install
+	uv sync
 
 fmt: lint
 
@@ -13,15 +13,15 @@ hooks:
 dev: hooks install
 
 lint:
-	poetry run ruff check src/ --unsafe-fixes --fix
-	poetry run ruff format src/
+	uv run ruff check src/ --unsafe-fixes --fix
+	uv run ruff format src/
 
 check:
-	poetry run ruff check src/
-	poetry run ruff format --check src/
+	uv run ruff check src/
+	uv run ruff format --check src/
 
 typecheck:
-	poetry run mypy src/
+	uv run mypy src/
 
 test:
-	poetry run pytest tests/ -v
+	uv run pytest tests/ -v
